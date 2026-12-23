@@ -8,6 +8,7 @@ usage: wingman-af                      run the menu bar app
   --pin <session name or id>           show this session in the pane
   --follow-title                       show the session named like the window title
   --side auto|left|right
+  --render-preview <session name or id> <folder>   draw the pane to PNG files, offscreen
   --self-test
   --help
 """
@@ -58,6 +59,9 @@ enum CommandLineInterface {
             let prompts = try library.prompts(sessionID: session.id)
             print("session \(session.id) prompts \(prompts.count)")
             prompts.forEach { print("- " + printable($0)) }
+        case ("--render-preview", let name?, 3):
+            let session = try library.resolve(name)
+            try Preview.write(session: session, prompts: try library.prompts(sessionID: session.id), to: URL(fileURLWithPath: arguments[2]))
         case ("--pin", let name?, 2):
             let session = try library.resolve(name)
             _ = try library.prompts(sessionID: session.id)

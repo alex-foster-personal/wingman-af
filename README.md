@@ -4,6 +4,8 @@ wingman-af is a macOS menu bar app that keeps a narrow pane beside the Codex win
 
 Started Wed 25 Nov 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![The pane beside a Codex window: it lists every prompt of the session, scrolls, follows the window when it moves, and folds into a thin strip](docs/demo.gif)
+
 ## Requirements
 
 - macOS 14 or later.
@@ -86,6 +88,8 @@ open --env CODEX_HOME=/path/to/codex ~/Applications/wingman-af.app
 ```
 
 It compiles into a temporary folder, checks the layout and window selection rules, then runs the command line against made-up session files. It opens no window and does not touch your Codex folder or settings.
+
+`$W --render-preview "Example task" DIR` draws the real pane and strip to PNG files without putting them on screen. The picture at the top is made from them, with made-up prompts and a drawn stand-in for the Codex window.
 
 ## Uninstall
 

@@ -32,6 +32,15 @@ final class PaneController: ObservableObject {
         modified = SettingsStore.standard.modified
     }
 
+    /// A fixed session for `--render-preview`. Never started, so it follows no window.
+    init(showing session: Session, prompts: [String], beside appName: String) throws {
+        settings = try SettingsStore.standard.load()
+        settings.pinnedSession = session.id
+        self.appName = appName
+        self.session = session
+        self.prompts = prompts
+    }
+
     func start() {
         pane = makePanel(PaneView(controller: self))
         rail = makePanel(RailView(controller: self))

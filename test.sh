@@ -42,6 +42,10 @@ refuses "No transcript file" --prompts $D
 refuses "No transcript file" --pin $D
 equals "$("$BIN" --sessions | head -1)" "$A  Example task" "newest session first, under its latest name"
 
+"$BIN" --render-preview "Example task" "$TMP/drawn"
+for name in pane pane-tall strip; do [ -s "$TMP/drawn/$name.png" ] || fail "--render-preview wrote no $name.png"; done
+[ "$(wc -c < "$TMP/drawn/pane.png")" -gt 10000 ] || fail "the drawn pane looks empty"
+
 equals "$("$BIN" --apps)" "com.openai.codex" "default app"
 "$BIN" --apps add com.example.editor
 "$BIN" --apps remove com.openai.codex
